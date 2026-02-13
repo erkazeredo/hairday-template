@@ -1,10 +1,17 @@
 import dayjs from "dayjs"
 
 import { scheduleNew } from "../../services/schedule-new.js"
+import { schedulesDay } from "../schedules/load.js"
 
 const form = document.querySelector("form")
 const clientName = document.getElementById("client")
 const selectedDate = document.getElementById("date")
+
+const input = document.getElementById("client")
+input.maxLength = 45
+input.addEventListener("input", function() {
+    this.value = this.value.replace(/[^a-zA-ZÀ-ÿ\s]/g, "")
+})
 
 // Data atual para formatar o input.
 const inputToday = dayjs(new Date()).format("YYYY-MM-DD")
@@ -20,7 +27,7 @@ form.onsubmit = async (event) => {
         // Recuperando o nome do cliente.
         const name = clientName.value.trim()
 
-        if (!name) {
+        if(!name) {
             return alert("Informe o nome do cliente!")
         }
 
@@ -40,11 +47,18 @@ form.onsubmit = async (event) => {
         // Gera um ID.
         const id = new Date().getTime()
 
+        // Faz o agendamento.
         await scheduleNew({
             id,
             name,
             when,
         })
+
+        // Recarrega os agendamentos.
+        await schedulesDay()
+
+        // Limpa o input do nome do cliente.
+        clientName.value = ""
     } catch (error) {
         alert("Não foi possível de realizar o agendamento.")
         console.log(error)
