@@ -1,22 +1,17 @@
 {
   "schedules": [
     {
-      "id": 1771022475332,
+      "id": "1771022475332",
       "name": "João da Silva",
       "when": "2026-02-13T23:00:00.000Z"
     },
     {
-      "id": 1771023693444,
+      "id": "1771023693444",
       "name": "Erick Azeredo",
       "when": "2026-02-14T15:00:00.000Z"
     },
     {
-      "id": 1771024043022,
-      "name": "sdafsafsafsafasfsafasfsafsafsa",
-      "when": "2026-02-14T00:00:00.000Z"
-    },
-    {
-      "id": 1771024958251,
+      "id": "1771024958251",
       "name": "João Pedro de Albuquerque Silva",
       "when": "2026-02-14T18:00:00.000Z"
     }
